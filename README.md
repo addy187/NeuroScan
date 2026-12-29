@@ -101,14 +101,6 @@ Then open the local Gradio URL printed in the terminal. Without a checkpoint, th
 - The project report describes pHash-based duplicate auditing, five-fold stratification for the internal benchmark and patient-level splitting for the BraTS track.
 - Re-running training may produce different results depending on package versions, GPU hardware, random seeds and dataset revisions.
 
-## Team and supervision
 
-**Project team:** Abhijeet, Arin Gupta, Gunamay Aggarwal, Aditya Garg and Karrtik Gupta.
-
-**Supervisors:** Prof. Neena Gupta and Dr. Lovepreet Singh Brar.
-
-**Institution:** Punjab Engineering College (Deemed to be University), Chandigarh.
-
-## Citation / acknowledgement
 
 If you use this code, please cite or acknowledge the NeuroScan-2026 Minor Project Report included in `docs/`, and cite the original datasets and third-party libraries used in your work.
