@@ -1,0 +1,56 @@
+project:
+  name: "NeuroScan-2026: Hybrid ConvNeXt-Swin Brain Tumor MRI Benchmark"
+  institution: "Punjab Engineering College (Deemed to be University), Chandigarh"
+  seed: 42
+  num_classes: 4
+  class_names: ["glioma", "meningioma", "notumor", "pituitary"]
+
+datasets:
+  brats2020_kaggle_slug: "awsaf49/brats2020-training-data"
+  multiclass_kaggle_slug: "masoudnickparvar/brain-tumor-mri-dataset"
+  external_kaggle_slug: "sartajbhuvaji/brain-tumor-classification-mri"
+  brats_modalities: ["t1", "t1ce", "t2", "flair"]
+  brats_min_brain_ratio: 0.05
+  phash_threshold: 4
+  img_size: 224
+  n_folds: 5
+
+training:
+  batch_size: 32
+  num_workers: 2
+  epochs: 20
+  lr: 0.0001
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  use_amp: true
+  use_mixup: true
+  mixup_alpha: 0.2
+  early_stopping_patience: 6
+  loss: "label_smoothed_ce"   # options: ce, label_smoothed_ce, focal
+
+models:
+  - name: "baseline_cnn"
+    display: "Baseline Custom CNN"
+    timm_id: null
+  - name: "resnet50"
+    display: "ResNet-50 (Transfer)"
+    timm_id: "resnet50.a1_in1k"
+  - name: "convnext_tiny"
+    display: "ConvNeXt-Tiny"
+    timm_id: "convnext_tiny.fb_in22k_ft_in1k"
+  - name: "vit_base"
+    display: "ViT-B/16"
+    timm_id: "vit_base_patch16_224.augreg_in21k_ft_in1k"
+  - name: "swin_tiny"
+    display: "Swin-Tiny"
+    timm_id: "swin_tiny_patch4_window7_224.ms_in22k_ft_in1k"
+  - name: "h_convnext_swin"
+    display: "Proposed H-ConvNeXt-Swin (Gated)"
+    timm_id: "hybrid"
+    fusion: "gated"           # options: concat, weighted, gated
+
+evaluation:
+  use_tta: true
+  tta_views: 5
+  mc_dropout_passes: 10
+  temperature_scaling: true
