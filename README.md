@@ -1,7 +1,5 @@
 # NeuroScan-2026: Brain Tumor Detection with Hybrid ConvNeXt–Swin Transformers
 
-Research project developed as a Minor Project at **Punjab Engineering College (Deemed to be University), Chandigarh** (2026).
-
 > **Research/demo disclaimer:** This repository is an academic research prototype, not a clinically validated medical device. Predictions must not be used for diagnosis or treatment decisions.
 
 ## Overview
