@@ -19,7 +19,7 @@ The project also includes MRI preprocessing, dataset deduplication and patient-l
 5. Swin-Tiny
 6. **H-ConvNeXt-Swin (proposed hybrid)**
 
-## Reported results
+## Reported Results
 
 The accompanying project report records **98.39% accuracy** and **98.23% Macro-F1** for the proposed model on its internal leak-audited four-class benchmark. It also reports **96.89% accuracy** on the external SARTAJ cohort. These are results reported by the project team; consult the report's dataset protocol, split definitions and evaluation sections before comparing them with other studies.
 
